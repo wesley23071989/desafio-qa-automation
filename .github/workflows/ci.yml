@@ -1,0 +1,67 @@
+name: Desafio QA Automation - Ruby CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        ruby-version: [3.0, 3.1, 3.2]
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Ruby ${{ matrix.ruby-version }}
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: ${{ matrix.ruby-version }}
+        bundler-cache: true
+    
+    - name: Install dependencies
+      run: bundle install
+    
+    - name: Set up Chrome
+      uses: browser-actions/setup-chrome@v1
+      with:
+        chrome-version: stable
+    
+    - name: Run API tests
+      run: bundle exec rspec spec/api/ --format documentation
+    
+    - name: Run Frontend tests
+      run: bundle exec rspec spec/frontend/ --format documentation
+      env:
+        HEADLESS: true
+    
+    - name: Run BDD tests
+      run: bundle exec cucumber features/ --format pretty
+      env:
+        HEADLESS: true
+    
+    - name: Generate Allure Report
+      if: always()
+      run: |
+        allure generate reports/allure-results -o reports/allure-report --clean
+        allure serve reports/allure-results &
+        sleep 10
+        kill %1
+    
+    - name: Upload Allure Report
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: allure-report-${{ matrix.ruby-version }}
+        path: reports/allure-report/
+    
+    - name: Upload Screenshots
+      if: failure()
+      uses: actions/upload-artifact@v3
+      with:
+        name: screenshots-${{ matrix.ruby-version }}
+        path: reports/
