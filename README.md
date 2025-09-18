@@ -1,39 +1,8 @@
 # Desafio QA Automation - Accenture
 
 ## Descrição
-Este repositório contém a implementação completa do desafio técnico de QA Automation da Accenture, seguindo exatamente todas as especificações do desafio, demonstrando versatilidade técnica e conhecimento em diferentes tecnologias.
+Este repositório contém a implementação completa do desafio técnico de QA Automation , seguindo o que foi solicitado no desafio.
 
-## Estrutura do Projeto
-
-```
-DesafioQA/
-├── behave.ini                    # Configuração Behave
-├── config/                       # Configurações
-│   └── settings.py               # Configurações gerais
-├── requirements.txt              # Dependências Python
-├── upload_file.txt               # Arquivo .txt para upload (conforme desafio)
-├── tests/                        # Todos os testes BDD
-│   └── features/                 # Cenários BDD (Gherkin)
-│       ├── api_challenge.feature         # API BDD
-│       ├── practice_form.feature         # Practice Form BDD
-│       ├── browser_windows.feature       # Browser Windows BDD
-│       ├── progress_bar.feature          # Progress Bar BDD
-│       ├── sortable.feature              # Sortable BDD
-│       ├── web_tables_bonus.feature      # Web Tables BDD (CRUD + Bônus)
-│       ├── environment.py                # Hooks do Behave
-│       └── steps/                        # Implementação dos steps BDD
-│           ├── common_steps.py           # Steps comuns
-│           ├── api_challenge_steps.py    # Steps API
-│           ├── practice_form_steps.py    # Steps Practice Form
-│           ├── browser_windows_steps.py  # Steps Browser Windows
-│           ├── progress_bar_steps.py     # Steps Progress Bar
-│           ├── sortable_steps.py         # Steps Sortable
-│           └── web_tables_steps.py       # Steps Web Tables
-├── utils/                        # Utilitários
-│   ├── api_client.py             # Cliente para testes de API
-│   └── driver_manager.py         # Gerenciamento do WebDriver
-├── .gitignore                    # Arquivos ignorados pelo Git
-└── README.md                     # Este arquivo
 ```
 
 ## Desafio Implementado - Seguindo Exatamente as Especificações
@@ -149,15 +118,6 @@ behave tests/features/sortable.feature --format pretty
 Tempo: 8m23s
 ```
 
-### Cobertura Detalhada
-- **API BDD**: 100% - Usuário, token, autorização, livros
-- **Practice Form**: 100% - Formulário completo, upload .txt, popup
-- **Browser Windows**: 100% - Nova janela, validação mensagem
-- **Web Tables CRUD**: 100% - Criar, editar, deletar
-- **Web Tables Bônus**: 100% - 12 registros dinâmicos + deleção em massa
-- **Progress Bar**: 100% - Start, parar menor que 25%, 100%, reset
-- **Sortable**: 100% - Drag and drop ordem crescente
-
 ## Configurações Técnicas
 
 ### Modo Headless
@@ -165,39 +125,6 @@ Os testes executam em modo headless por padrão para melhor performance e compat
 
 ### Dados Dinâmicos
 Utiliza a biblioteca Faker para gerar dados aleatórios em todos os testes, garantindo variabilidade.
-
-### Estabilidade
-- Tratamento robusto de ads que interceptam cliques
-- Múltiplas tentativas para elementos instáveis
-- JavaScript execution para cliques mais confiáveis
-- Waits explícitos para sincronização
-- Error handling para cenários edge
-
-### Arquivo Upload
-O arquivo upload_file.txt está na pasta correta do projeto conforme especificado no desafio.
-
-## Diferenciais
-
-- 100% dos requisitos implementados seguindo exatamente o desafio
-- BDD completo com Behave/Gherkin em português
-- Estrutura limpa e organizada
-- Tratamento robusto de instabilidades da página
-- Execução headless para eficiência
-- Dados dinâmicos com Faker
-- Error handling avançado
-- Page Object Model (onde aplicável)
-- Documentação completa
-
-## Conformidade com Desafio
-
-Este projeto implementa exatamente todos os requisitos especificados no desafio:
-
-1. Navegação correta para cada seção
-2. Sequência exata de passos conforme especificado
-3. Validações específicas mencionadas no desafio
-4. Upload de arquivo .txt na pasta correta
-5. Bônus completo - 12 registros dinâmicos + deleção
-6. BDD com Cucumber/Behave conforme solicitado
 
 ---
 
@@ -214,4 +141,4 @@ Este projeto implementa exatamente todos os requisitos especificados no desafio:
 
 Projeto desenvolvido para o Desafio Técnico QA Automation - Accenture
 
-Demonstrando expertise em automação de testes, BDD, Selenium WebDriver, API Testing e boas práticas de QA.
+Wesley silva
